@@ -13,3 +13,38 @@ The library contains 4 different types of object pools:
 4. Balancing dynamic object pool - dynamic object pool, where every element has priority, so the pool returns the best of currently available;
 
 
+All implementations are thread safe and highly optimized for concurrent access.
+
+
+## Static object pool
+
+Static object pool is implemented by class 'StaticPoolManager'. Here the sample of usage:
+```C#
+// Creating the pool
+var pool = new StaticPoolManager<SqlConnection>("name");
+
+// fill the pool
+for (int i = 0; i < 10; i++)
+{
+    var con = new SqlConnection("connection string");
+    con.Open();
+    pool.AddElement(con);
+}
+
+// using the pool
+using (var element = pool.Rent())
+{
+    var cmd = element.Element.CreateCommand();
+    cmd.ExecuteNonQuery();
+}
+
+// remove invalid elements from pool
+using (var element = pool.Rent())
+{
+    element.Element.Dispose();
+    pool.RemoveElement(element);
+}
+
+// Dispose the pool (by default it call dispose on every element inside)
+pool.Dispose();
+```
