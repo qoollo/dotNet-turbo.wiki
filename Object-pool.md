@@ -1,4 +1,4 @@
-Object Pool
+Qoollo Object Pool
 =========
 
 Object Pool is a container of already initialized objects kept ready to use.
@@ -11,3 +11,5 @@ The library contains 4 different types of object pools:
 2. Dynamic object pool - object pool, that can dynamically create and destroy elements according to current workload;
 3. Balancing static object pool - static object pool, where every element has priority, so the pool returns the best of currently available;
 4. Balancing dynamic object pool - dynamic object pool, where every element has priority, so the pool returns the best of currently available;
+
+
