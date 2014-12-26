@@ -108,3 +108,29 @@ static void Main()
     pool.Dispose();
 }
 ```
+
+
+
+## Balancing static object pool
+Static object pool is implemented by class 'BalancingStaticPoolManager'. Here the sample of usage:
+```C#
+// Creating the pool. We should pass the comparer for elements.
+var pool = new BalancingStaticPoolManager<int>(comparer: Comparer<int>.Default, name: "name");
+
+// fill the pool
+for (int i = 0; i < 10; i++)
+    pool.AddElement(i);
+
+// using the pool
+using (var element = pool.Rent())
+{
+    // Here we got the best element (9)
+    Console.WriteLine(element.Element);
+}
+
+// Dispose the pool
+pool.Dispose();
+```
+
+
+## Balancing dynamic object pool
