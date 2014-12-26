@@ -13,7 +13,7 @@ Library contains a number of reuseful base classes:
 8. [ThrottlingBehaviour](https://github.com/qoollo/system-class-library/wiki/ThrottlingBehaviour) - allow to limit the maximum requests per second;
 9. IoC - simple inversion-of-control container;
 10. [WeakEvent](https://github.com/qoollo/system-class-library/wiki/WeakEvent) - event with weak reference to subscribers;
-11. Deque - collection of elements organized as deque;
+11. [Deque](https://github.com/qoollo/system-class-library/wiki/Deque) - collection of elements organized as deque;
 12. PriorityQueues - simple queue with limited number of priorities;
 13. Read only collections - a number of useful readonly collections (List, Dictionary, HashSet);
 14. A bunch of extension methods for IEnumerable, Type, Exception.
