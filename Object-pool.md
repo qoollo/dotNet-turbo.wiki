@@ -48,3 +48,63 @@ using (var element = pool.Rent())
 // Dispose the pool (by default it call dispose on every element inside)
 pool.Dispose();
 ```
+
+
+## Dynamic object pool
+Dynamic object pool is implemented by class 'StaticPoolManager'. Here the sample of usage:
+```C#
+// Create own subclass of DynamicPoolManager
+public class SqlConnectionPool: DynamicPoolManager<SqlConnection>
+{
+    public SqlConnectionPool(int maxElementCount)
+        : base(minElementCount: 0, maxElementCount: maxElementCount, name: "name")
+    {
+    }
+
+
+    // Implement element creation logic
+    protected override bool CreateElement(out SqlConnection elem, int timeout, CancellationToken token)
+    {
+        try
+        {
+            elem = new SqlConnection("connection string");
+            elem.Open();
+            return true;
+        }
+        catch { }
+
+        elem = null;
+        return false;
+    }
+
+    // Check is element valid (invalid elements are removed automatically)
+    protected override bool IsValidElement(SqlConnection elem)
+    {
+        return elem.State == System.Data.ConnectionState.Open;
+    }
+
+    // Element destruction logic
+    protected override void DestroyElement(SqlConnection elem)
+    {
+        elem.Close();
+    }
+}
+
+
+// usage
+static void Main()
+{
+    // Creating the pool
+    SqlConnectionPool pool = new SqlConnectionPool(10);
+
+    // using the pool
+    using (var element = pool.Rent())
+    {
+        var cmd = element.Element.CreateCommand();
+        cmd.ExecuteNonQuery();
+    }
+
+    // Dispose the pool
+    pool.Dispose();
+}
+```
