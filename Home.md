@@ -4,7 +4,7 @@ Collection of useful classes for your .NET application.
 Library contains a number of reuseful base classes:
 
 1. [Object pools](https://github.com/qoollo/system-class-library/wiki/Object-pool) - simple to use object pools with automatic balancing;
-2. Asynchronous data processing with queue - help in parallelization of item processing;
+2. [Asynchronous data processing with queue](https://github.com/qoollo/system-class-library/wiki/QueueAsyncProcessor) - help in parallelization of item processing;
 3. Thread pools - fast thread pools with dynamic thread count balancing;
 4. Thread set manager - simplify common thread start/stop scenarios;
 5. SemaphoreLight - extremely fast lightweight semaphore;
