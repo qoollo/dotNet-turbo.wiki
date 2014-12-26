@@ -39,3 +39,5 @@ static void Main()
     processor.Stop(waitForStop: true, letFinishProcess: true, completeAdding: true);
 }
 ```
+
+If you need, there's also exist a version of processor which received a processing delegate as constructor parameter (DelegateQueueAsyncProcessor).
