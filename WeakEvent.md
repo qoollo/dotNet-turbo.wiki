@@ -9,19 +9,19 @@ Usage sample:
 public class SampleClass
 {
     // create our weak delegate for Start notifications
-    private MulticastWeakDelegate<EventHandler> _onStart = new MulticastWeakDelegate<EventHandler>();
+    private MulticastWeakDelegate<EventHandler> _starting = new MulticastWeakDelegate<EventHandler>();
 
     // Wrap our weak delegate with standard event
-    public event EventHandler OnStart
+    public event EventHandler Starting
     {
-        add { _onStart.Add(value); }
-        remove { _onStart.Remove(value); }
+        add { _starting.Add(value); }
+        remove { _starting.Remove(value); }
     }
 
     public void Start()
     {
         // Get delegate to notify all alive listeners
-        var deleg = _onStart.GetDelegate();
+        var deleg = _starting.GetDelegate();
         if (deleg != null)
             deleg(this, EventArgs.Empty);
     }
