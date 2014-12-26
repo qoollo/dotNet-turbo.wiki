@@ -51,7 +51,7 @@ pool.Dispose();
 
 
 ## Dynamic object pool
-Dynamic object pool is implemented by class 'StaticPoolManager'. Here the sample of usage:
+Dynamic object pool is implemented by class 'DynamicPoolManager'. Here the sample of usage:
 ```C#
 // Create own subclass of DynamicPoolManager
 public class SqlConnectionPool: DynamicPoolManager<SqlConnection>
@@ -134,3 +134,60 @@ pool.Dispose();
 
 
 ## Balancing dynamic object pool
+Balancing  dynamic object pool is implemented by class 'BalancingDynamicPoolManager'. Here the sample of usage:
+```C#
+// Create own subclass of BalancingDynamicPoolManager
+public class BalancingIntPool : BalancingDynamicPoolManager<int>
+{
+    private readonly Random _random = new Random();
+
+    public BalancingIntPool(int maxElementCount)
+        : base(minElementCount: 0, maxElementCount: maxElementCount, name: "name")
+    {
+    }
+
+    // Create element randomly
+    protected override bool CreateElement(out int elem, int timeout, CancellationToken token)
+    {
+        elem = _random.Next(0, 100);
+        return true;
+    }
+    // Always valid
+    protected override bool IsValidElement(int elem)
+    {
+        return true;
+    }
+    // Destruction
+    protected override void DestroyElement(int elem)
+    {
+    }
+    // Implement comparison logic
+    protected override int CompareElements(int a, int b, out bool stopHere)
+    {
+        // stopHere allow to stop search of the best on current element
+        stopHere = (a == 99) || (b == 99);
+        // usual comparsion
+        return a.CompareTo(b);
+    }
+}
+
+
+static void Main()
+{
+    // Creating the pool
+    BalancingIntPool pool = new BalancingIntPool(10);
+    
+    // using the pool
+    using (var element = pool.Rent())
+    {
+        // Here we got the best element
+        Console.WriteLine(element.Element);
+    }
+    
+    // Dispose the pool
+    pool.Dispose();
+}
+```
+
+
+
