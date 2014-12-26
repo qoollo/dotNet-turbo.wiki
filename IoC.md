@@ -34,7 +34,8 @@ public class TestInjectionToConstructor
 
 static void Main()
 {
-    Core.ServiceClasses.IoC.SimpleObjectLocator locator = new SimpleObjectLocator();
+    // Create the locator
+    var locator = new SimpleObjectLocator();
 
     // singleton for int
     locator.AddSingleton<int>(10);
