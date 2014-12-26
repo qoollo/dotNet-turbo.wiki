@@ -21,7 +21,7 @@ All implementations are thread safe and highly optimized for concurrent access.
 Static object pool is implemented by class 'StaticPoolManager'. Here the sample of usage:
 ```C#
 // Creating the pool
-var pool = new StaticPoolManager<SqlConnection>("name");
+var pool = new StaticPoolManager<SqlConnection>(name: "name");
 
 // fill the pool
 for (int i = 0; i < 10; i++)
@@ -115,7 +115,9 @@ static void Main()
 Static object pool is implemented by class 'BalancingStaticPoolManager'. Here the sample of usage:
 ```C#
 // Creating the pool. We should pass the comparer for elements.
-var pool = new BalancingStaticPoolManager<int>(comparer: Comparer<int>.Default, name: "name");
+var pool = new BalancingStaticPoolManager<int>(
+                   comparer: Comparer<int>.Default, 
+                   name: "name");
 
 // fill the pool
 for (int i = 0; i < 10; i++)
@@ -165,7 +167,7 @@ public class BalancingIntPool : BalancingDynamicPoolManager<int>
     protected override int CompareElements(int a, int b, out bool stopHere)
     {
         // stopHere allow to stop search of the best on current element
-        stopHere = (a == 99) || (b == 99);
+        stopHere = false;
         // usual comparsion
         return a.CompareTo(b);
     }
