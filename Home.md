@@ -10,7 +10,7 @@ Library contains a number of reuseful base classes:
 5. [SemaphoreLight](https://github.com/qoollo/system-class-library/wiki/SemaphoreLight) - extremely fast lightweight semaphore;
 6. [BlockingQueue](https://github.com/qoollo/system-class-library/wiki/BlockingQueue) - thread safe queue with blocking (up to 5 times faster than BlockingCollection); 
 7. [EntryCountingEvent](https://github.com/qoollo/system-class-library/wiki/EntryCountingEvent) - allow to control the clients entered some block of code;
-8. ThrottlingBehaviour - allow to limit the maximum requests per second;
+8. [ThrottlingBehaviour](https://github.com/qoollo/system-class-library/wiki/ThrottlingBehaviour) - allow to limit the maximum requests per second;
 9. IoC - simple inversion-of-control container;
 10. WeakEvent - event with weak reference to subscribers;
 11. Deque - collection of elements organized as deque;
