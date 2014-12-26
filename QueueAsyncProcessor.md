@@ -30,6 +30,9 @@ static void Main()
 {
     // Create instance of QueueAsyncProcessor
     DataProcessor processor = new DataProcessor(Environment.ProcessorCount, 64 * Environment.ProcessorCount);
+    
+    // Start our processor
+    processor.Start();
 
     // Add elements for processing
     for (int i = 0; i < 100; i++)
