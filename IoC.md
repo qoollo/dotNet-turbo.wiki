@@ -44,7 +44,7 @@ static void Main()
     // ITestInterface resolved in PerCall way (per Thread is also supported)
     locator.AddPerCall<ITestInterface, TestImplementation>();
     // Add association with resolving by delegate
-    locator.AddAssociation<double>(new ServiceClasses.IoC.Lifetime.PerCallLifetime(typeof(double), r => 15.0));
+    locator.AddAssociation<double>(new PerCallLifetime(typeof(double), r => 15.0));
 
     // ourStr == "value"
     var ourStr = locator.Resolve<string>();
