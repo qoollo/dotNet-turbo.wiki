@@ -2,10 +2,10 @@ Qoollo Priority Queues
 =========
 
 
-Library contains a simple implementation of queue with limited number of priorities. Under cover is just a bunch of queues - one for each priority level.
+Library contains a simple implementation of queue with limited number of priorities. Under cover it is a bunch of queues - one for every priority level.
 
 
-Sample code:
+Sample code for 2 level priority queue:
 ```C#
 var queue = new HighLowPriorityQueue<int>();
 
