@@ -23,6 +23,7 @@ public class SomeManager: IDisposable
     {
         using (var guard = _entryCounter.TryEnterClientGuarded())
         {
+            // check if we enter successfully
             if (!guard.IsAcquired)
                 return;
 
