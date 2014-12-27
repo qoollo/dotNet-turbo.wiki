@@ -36,10 +36,10 @@ Every iteration has pause for 10 processor ticks (Thread.Spin(10)).
 
 Release thread count / Wait thread count | SemaphoreLight | SemaphoreSlim | Semaphore
 -----------------------------------------|----------------|---------------|-----------
-1 / 1 | 1070 ms | 1700 ms | 3670 ms
+1 / 1 | 980 ms | 1700 ms | 3670 ms
 8 / 8 | 650 ms | 1700 ms | 3500 ms
-1 / 8 | 36600 ms | 3700 ms | 6900 ms
-4 / 16 | 880 ms | 2800 ms | 4800 ms
+1 / 8 | 1750 ms | 3700 ms | 6900 ms
+4 / 16 | 870 ms | 2800 ms | 4800 ms
 8 / 1 | 520 ms | 1240 ms | 3450 ms
 16 / 4 | 550 ms | 1300 ms | 3200 ms
 
