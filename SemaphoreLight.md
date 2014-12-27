@@ -22,9 +22,6 @@ sem.Wait();
 sem.Release();
 sem.Wait(0, CancellationToken.None);
 
-// you don't need dispose this semaphore, 
-// because it does not use any system resource
-
 ```
 
 
