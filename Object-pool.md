@@ -191,5 +191,17 @@ static void Main()
 }
 ```
 
+## Performance
+
+All tests performed on CPU with 8 cores.
+
+Thread count, Element count | Based on BlockingCollection | DynamicPoolManager
+:----------------------------:|--------------------------:|--------------------:
+1, 1 | 4750 ms | 4000 ms 
+8, 8 | 3300 ms | 1200 ms
+16, 16 | 3150 ms | 1200 ms
+8, 1 | 15800 ms | 10500 ms
+8, 4 | 7900 ms | 1800 ms
+
 
 
