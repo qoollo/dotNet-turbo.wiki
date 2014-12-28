@@ -195,14 +195,15 @@ static void Main()
 
 All tests performed on CPU with 8 cores.
 Every element is held for 100 processor ticks (_Thread.Spin(100)_).
+Less time is better.
 
-Thread count, Element count | DynamicPoolManager       | Naive (based on BlockingCollection)
-----------------------------|--------------------------|------------------------------------
-1, 1 | 4000 ms | 4750 ms 
-8, 8 | 1200 ms | 3300 ms 
-16, 16 | 1200 ms | 3150 ms 
-8, 1 | 9200 ms | 15800 ms 
-8, 4 | 1800 ms | 7900 ms
+Thread count, Element count | DynamicPoolManager       | Naive (based on BlockingCollection) | Boost |
+----------------------------|--------------------------|-------------------------------------|-------|
+1, 1 | 4000 ms | 4750 ms | 16% |
+8, 8 | 1200 ms | 3300 ms | 63% |
+16, 16 | 1200 ms | 3150 ms | 61% |
+8, 1 | 9200 ms | 15800 ms | 41% |
+8, 4 | 1800 ms | 7900 ms | 78% |
 
 
 
