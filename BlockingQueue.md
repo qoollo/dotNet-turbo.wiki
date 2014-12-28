@@ -34,10 +34,10 @@ queue.Dispose();
 
 All tests performed on CPU with 8 cores. Every iteration has pause for 10 processor ticks (Thread.Spin(10)).
 
-Add thread count / Take thread count | BlockingQueue | BlockingCollection 
--------------------------------------|---------------|--------------------
-1 / 1 | 1150 ms | 2020 ms 
-4 / 4 | 860 ms | 1900 ms
-16 / 1 | 1290 ms | 16100 ms
-1 / 16 | 1520 ms | 11400 ms
-16 /16 | 910 ms | 2520 ms
+Add thread count / Take thread count | BlockingQueue | BlockingCollection | Boost
+-------------------------------------|---------------|--------------------|----------
+1 / 1 | 1150 ms | 2020 ms | 43%
+4 / 4 | 860 ms | 1900 ms | 54%
+16 / 1 | 1290 ms | 16100 ms | 92%
+1 / 16 | 1520 ms | 11400 ms | 86%
+16 /16 | 910 ms | 2520 ms | 64%
