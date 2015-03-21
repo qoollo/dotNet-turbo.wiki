@@ -20,7 +20,7 @@ public class DataProcessor: QueueAsyncProcessor<int>
     // Implement main process method
     protected override void Process(int element, object state, CancellationToken token)
     {
-        token.WaitHandle.WaitOne(element);
+        Console.WriteLine(element);
     }
 }
 
