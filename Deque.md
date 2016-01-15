@@ -10,8 +10,8 @@ Sample:
 var deque = new Deque<int>();
 
 // Adding and removing
-deque.AddToBack(1);
-deque.AddToFront(2);
-int val = deque.RemoveFromBack();
-int val2 = deque.RemoveFromFront();
+deque.AddLast(1);
+deque.AddFirst(2);
+int val = deque.RemoveLast();
+int val2 = deque.RemoveFirst();
 ```
