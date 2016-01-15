@@ -6,6 +6,10 @@ Useful extension methods:
 IEnumerable<int> testEnumberable = Enumerable.Range(0, 100);
 // Find the position of element 
 int index = testEnumberable.FindPosition(elem => elem == 10);
+// Get item with maximum key
+int valueMax = testEnumerable.MaxBy(elem => elem);
+// Get item with minimum key
+int valueMin = testEnumerable.MinBy(elem => elem);
 
 
 Type testType = typeof(int);
@@ -18,6 +22,6 @@ string csFullName = testType.GetCSFullName();
 
 
 // Can throw any exception by its type
-ExceptionExtensions.ThrowException(typeof(ArgumentNullException), "message");
-ExceptionExtensions.ThrowException<ArgumentNullException>("message");
+TurboException.Throw(typeof(ArgumentNullException), "message");
+TurboException.Throw<ArgumentNullException>("message");
 ```
