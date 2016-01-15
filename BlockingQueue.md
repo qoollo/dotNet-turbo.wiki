@@ -11,15 +11,15 @@ var queue = new BlockingQueue<int>(boundedCapacity: 100);
 int item = 0;
 
 // Enqueue then Dequeue
-queue.Enqueue(1);
-item = queue.Dequeue();
+queue.Add(1);
+item = queue.Take();
 
 // Peek methods supported
 if (queue.TryPeek(out item))
     Console.WriteLine(item);
 
 // Allow to add element even if bouned capacity reached
-queue.EnqueueForced(100);
+queue.AddForced(100);
 
 // You can change capacity in runtime
 queue.IncreaseBoundedCapacity(1);
