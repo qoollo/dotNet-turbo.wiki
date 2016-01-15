@@ -34,27 +34,27 @@ public class TestInjectionToConstructor
 
 static void Main()
 {
-    // Create the locator
-    var locator = new SimpleObjectLocator();
+    // Create container
+    var container = new TurboContainer();
 
     // singleton for int
-    locator.AddSingleton<int>(10);
+    container.AddSingleton<int>(10);
     // value for string
-    locator.AddSingleton<string>("value");
+    container.AddSingleton<string>("value");
     // ITestInterface resolved in PerCall way (per Thread is also supported)
-    locator.AddPerCall<ITestInterface, TestImplementation>();
+    container.AddPerCall<ITestInterface, TestImplementation>();
     // Add association with resolving by delegate
-    locator.AddAssociation<double>(new PerCallLifetime(typeof(double), r => 15.0));
+    container.AddAssociation<double>(new PerCallLifetime(typeof(double), r => 15.0));
 
     // ourStr == "value"
-    var ourStr = locator.Resolve<string>();
+    var ourStr = container.Resolve<string>();
     // ourWorker is a new instance of type TestImplementation
-    var ourWorker = locator.Resolve<ITestInterface>();
+    var ourWorker = container.Resolve<ITestInterface>();
 
     // we can create any object and inject values to constructor
-    var obj = locator.CreateObject<TestInjectionToConstructor>();
+    var obj = container.CreateObject<TestInjectionToConstructor>();
 
-    // Dispose locator
-    locator.Dispose();
+    // Dispose container
+    container.Dispose();
 }
 ``` 
