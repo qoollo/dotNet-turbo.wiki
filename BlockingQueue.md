@@ -36,8 +36,8 @@ All tests performed on CPU with 8 cores. Every iteration has pause for 10 proces
 
 Add thread count / Take thread count | BlockingQueue | BlockingCollection | Boost
 -------------------------------------|---------------|--------------------|----------
-1 / 1 | 1150 ms | 2020 ms | 43%
-4 / 4 | 860 ms | 1900 ms | 54%
-16 / 1 | 1290 ms | 16100 ms | 92%
-1 / 16 | 1520 ms | 11400 ms | 86%
-16 /16 | 910 ms | 2520 ms | 64%
+1 / 1 | 1150 ms | 2020 ms | 1.75x
+4 / 4 | 860 ms | 1900 ms | 2.2x
+16 / 1 | 1290 ms | 16100 ms | 12.48x
+1 / 16 | 1520 ms | 11400 ms | 7.5x
+16 /16 | 910 ms | 2520 ms | 2.77x
