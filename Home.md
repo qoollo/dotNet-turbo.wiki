@@ -18,3 +18,4 @@ Library contains a number of reuseful base classes:
 13. [CircularList](https://github.com/qoollo/system-class-library/wiki/CircularList) - collection that stores elements inside circular buffer;
 14. [Read only collections](https://github.com/qoollo/system-class-library/wiki/Read-only-collections) - a number of useful readonly collections (List, Dictionary, HashSet);
 15. [A bunch of extension methods](https://github.com/qoollo/system-class-library/wiki/Extension-Methods) for IEnumerable, Type, Exception.
+16. [MonitorObject](https://github.com/qoollo/dotNet-turbo/wiki/MonitorObject) - object oriented abstraction over BCL Monitor.Wait(), Monitor.Pulse()/Monitor.PulseAll()
